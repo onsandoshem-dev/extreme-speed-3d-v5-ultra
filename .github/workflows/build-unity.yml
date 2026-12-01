@@ -32,7 +32,8 @@ jobs:
           targetPlatform: StandaloneWindows64
           buildMethod: ExtremeSpeedBuild.BuildWindowsCli
           allowDirtyBuild: true
-
+           customParameters: -job-worker-count 2
+           
       - name: Upload Windows build
         uses: actions/upload-artifact@v4
         with:
@@ -58,6 +59,7 @@ jobs:
           targetPlatform: Android
           buildMethod: ExtremeSpeedBuild.BuildAndroidCli
           allowDirtyBuild: true
+          customParameters: -job-worker-count 2
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
